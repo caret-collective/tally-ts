@@ -169,3 +169,18 @@ async function runAllTestCases() {
 }
 
 await runAllTestCases();
+
+describe('line endings', () => {
+	const tally = new Tally({ locales: 'en' });
+
+	for (const [name, separator] of Object.entries({ LF: '\n', CRLF: '\r\n', CR: '\r' })) {
+		it(`counts each ${name} as one line break and skips empty paragraphs`, () => {
+			const input = ['a', 'b', '', 'c'].join(separator);
+			const { graphemes, lines, paragraphs } = tally.countAll(input);
+
+			expect(lines.total).toBe(4);
+			expect(paragraphs.total).toBe(3);
+			expect(graphemes.total).toBe(6);
+		});
+	}
+});

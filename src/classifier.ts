@@ -54,9 +54,9 @@ export const isPunctuation = (grapheme: string) => /\p{P}/u.test(grapheme);
 export const isSymbol = (grapheme: string) => /\p{S}/u.test(grapheme);
 
 /**
- * Checks if a grapheme is a newline.
+ * Checks if a grapheme is a newline. Intl.Segmenter groups CRLF into one grapheme.
  *
  * @param grapheme - The grapheme to check
  * @returns True if the grapheme is a newline
  */
-export const isNewline = (grapheme: string): boolean => grapheme === '\n';
+export const isNewline = (grapheme: string): boolean => grapheme === '\n' || grapheme === '\r\n' || grapheme === '\r';
